@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Babitha N - ITI Student Professional Portfolio">
+<title>Babitha N | ITI Student Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --light: #f1f5f9;
+    --white: #ffffff;
+    --accent: #38bdf8;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: #334155;
+    line-height: 1.7;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(120deg, #0f172a, #1d4ed8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 8%;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #dbeafe;
+    margin-bottom: 25px;
+}
+
+.profile {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    border: 6px solid var(--accent);
+    object-fit: cover;
+    background: #dbeafe;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 35px;
+}
+
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.education {
+    background: white;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-bar div {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+.project-card img,
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.gallery img {
+    height: 200px;
+    margin: 0;
+}
+
+.contact {
+    background: white;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.contact textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        padding-top: 15px;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 8px 0;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Babitha N</div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h2>Hello, Welcome to My Portfolio!</h2>
+        <h1>I'm <span>Babitha N</span></h1>
+        <h2>ITI Student | Aspiring Professional</h2>
+        <p>
+            I am a passionate ITI student interested in technical
+            learning, practical training, creativity and developing
+            professional skills. Welcome to my portfolio!
+        </p>
+        <a href="#projects" class="btn">Explore My Work</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <!-- Babitha N profile photograph embedded directly in this HTML file -->
+    <img src="babitha.jpg"
+         class="profile"
+         onerror="this.style.display='none'">
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="section-title">About Me</h2>
+    <p>
+        Hello! My name is Babitha N. I am an ITI student with an
+        interest in technical education and practical learning.
+        I believe in continuous improvement, teamwork, discipline
+        and developing new skills.
+
+        My goal is to build a successful career by applying
+        my technical knowledge and practical experience in
+        a professional environment.
+    </p>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+    <h2 class="section-title">Educational Qualification</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>ITI Qualification</h3>
+            <p><b>Trade:</b> COPA</p>
+            <p><b>Institute:</b> ITI KODOM BELUR</p>
+            <p><b>Year:</b> 2026</p>
+        </div>
+
+        <div class="card">
+            <h3>School Education</h3>
+            <p><b>Qualification:</b> PLUSTWO</p>
+            <p><b>School:</b> F.H.S.BEKAL]</p>
+            <p><b>Year:</b> 2012</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">My Technical Skills</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Technical Knowledge</h3>
+            <p>Basic technical concepts and trade-related knowledge.</p>
+        </div>
+        <div class="card">
+            <h3>Practical Skills</h3>
+            <p>Workshop activities, practical assignments and hands-on learning.</p>
+        </div>
+        <div class="card">
+            <h3>Computer Skills</h3>
+            <p>Basic computer knowledge and digital literacy.</p>
+        </div>
+        <div class="card">
+            <h3>Soft Skills</h3>
+            <p>Communication, teamwork, time management and problem-solving.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TRAINING -->
+<section class="education" id="training">
+    <h2 class="section-title">Practical Training</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Workshop Activities</h3>
+            <p>Add details about your practical workshop experience.</p>
+        </div>
+        <div class="card">
+            <h3>Tools & Equipment</h3>
+            <p>Describe the tools and equipment used during your training.</p>
+        </div>
+        <div class="card">
+            <h3>Safety Practices</h3>
+            <p>Describe your knowledge of workplace safety and precautions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">My Project</h2>
+    <div class="cards">
+        <div class="card project-card">
+            <img src="project1.jpg" alt="Project one"
+                 onerror="this.style.display='none'">
+           
+            <p><b></b> HTML,CSS,JAVASRIPT,SUBTACTION,MULTIPLICATION AND DIVITION</p>
+            <div>
+
+        <div class="card project-card">
+            <img src="project2.jpg" alt="Project two"
+                 onerror="this.style.display='none'">
+            
+           
+            
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="education" id="certificates">
+    <h2 class="section-title">Certificates & Achievements</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Academic Certificates</h3>
+            <p>Add your educational and ITI certificates here.</p>
+        </div>
+        <div class="card">
+            <h3>Training Certificates</h3>
+            <p>Add workshop and technical training certificates.</p>
+        </div>
+        <div class="card">
+            <h3>Achievements</h3>
+            <p>Add awards, recognitions and accomplishments.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2 class="section-title">My Gallery</h2>
+    <div class="gallery">
+        <img src="gallery1.jpg" alt="Workshop activity"
+             onerror="this.style.display='none'">
+        <img src="gallery2.jpg" alt="Practical training"
+             onerror="this.style.display='none'">
+        <img src="gallery3.jpg" alt="Project activity"
+             onerror="this.style.display='none'">
+        <img src="gallery4.jpg" alt="Certificate or achievement"
+             onerror="this.style.display='none'">
+    </div>
+</section>
+
+<!-- RESUME -->
+<section class="about" id="resume">
+    <h2 class="section-title">My Resume</h2>
+    <p>
+        Interested in learning more about my education,
+        technical skills and professional background?
+    </p>
+    <br>
+    <a href="resume.pdf" class="btn" download>Download My Resume</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-container">
+        <p><b>Name:</b> Babitha N</p>
+        <p><b>Email:</b> WWW.BABA@.COM</p>
+        <p><b>Phone:</b> 0098765431</p>
+        <p><b>Location:</b> KANHANGAD</p>
+        <br>
+
+        <form id="contactForm">
+            <input type="text" placeholder="BABITHA" required>
+            <input type="email" placeholder="WWW.BABA@.COM" required>
+            <input type="text" placeholder="ENGLISH" required>
+            <textarea placeholder="MMMMMMM..." required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <p id="formMessage"></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Babitha N | ITI Student Portfolio</p>
+    <p>Designed with ❤️ by Babitha N</p>
+    <p><a href="#home">Back to Top ↑</a></p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("formMessage").textContent =
+        "Thank you! Your message form has been submitted locally. Connect an email service to receive messages.";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
